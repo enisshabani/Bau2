@@ -29,12 +29,18 @@ const hamburger = document.querySelector(".hamburger");
 const navLinks = document.querySelector(".nav-links");
 const menuIcon = document.querySelector("#menu-icon");
 
-hamburger.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
+if (hamburger && navLinks && menuIcon) {
+    hamburger.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("active");
+        hamburger.setAttribute("aria-expanded", String(isOpen));
+        menuIcon.textContent = isOpen ? "close" : "menu";
+    });
 
-    if (navLinks.classList.contains("active")) {
-        menuIcon.textContent = "close";
-    } else {
-        menuIcon.textContent = "menu";
-    }
-});
+    navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+            hamburger.setAttribute("aria-expanded", "false");
+            menuIcon.textContent = "menu";
+        });
+    });
+}
