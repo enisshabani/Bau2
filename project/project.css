@@ -9,9 +9,9 @@
     --bg-glass: rgba(255, 255, 255, 0.8);
     --border-color: #e2e8f0;
     --border-glass: rgba(15, 23, 42, 0.08);
-    --accent: #2563eb;
-    --accent-gradient: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-    --accent-glow: rgba(37, 99, 235, 0.15);
+    --accent: #b91c1c;
+    --accent-gradient: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    --accent-glow: rgba(185, 28, 28, 0.2);
     --text-primary: #0f172a;
     --text-muted: #475569;
     --font-heading: 'Outfit', sans-serif;
@@ -559,7 +559,7 @@ h1 {
     padding: 40px 50px;
     background: var(--accent-gradient);
     border-radius: 24px;
-    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.25);
+    box-shadow: 0 15px 35px rgba(185, 28, 28, 0.28);
     position: relative;
     z-index: 10;
 }
@@ -595,7 +595,7 @@ h1 {
 
 .cta-banner-btn {
     background-color: #ffffff;
-    color: #1d4ed8;
+    color: #b91c1c;
     text-decoration: none;
     font-family: var(--font-heading);
     font-weight: 700;
@@ -684,7 +684,7 @@ h1 {
 }
 
 .footer-links-list a:hover {
-    color: #38bdf8;
+    color: #f87171;
     transform: translateX(4px);
 }
 
@@ -706,14 +706,24 @@ h1 {
 }
 
 .footer-contact-list i {
-    color: #38bdf8;
+    color: #ef4444;
     font-size: 16px;
     margin-top: 3px;
     flex-shrink: 0;
 }
 
 .footer-contact-list span {
-    word-break: break-all;
+    word-break: break-word;
+}
+
+.footer-contact-list a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+.footer-contact-list a:hover {
+    color: #f87171;
 }
 
 /* Social List */
