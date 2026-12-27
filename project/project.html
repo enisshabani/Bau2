@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 
 <head>
     <meta charset="UTF-8">
@@ -23,75 +23,55 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_content">Zum Inhalt springen</a>
     <header>
-        <nav class="navbar">
-            <a href="../index.html"><img class="logo" src="../img/logo.png" alt=""></a>
-            <button class="hamburger">
-                <span class="material-symbols-outlined" id="menu-icon">
+        <nav class="navbar" aria-label="Hauptnavigation" data-i18n-aria-label="nav_main_aria">
+            <a href="../index.html"><img class="logo" src="../img/logo.png" alt="Bau 2 Logo"></a>
+            <button type="button" class="hamburger" aria-label="Navigation umschalten" data-i18n-aria-label="nav_toggle_aria" aria-expanded="false" aria-controls="primary-nav">
+                <span class="material-symbols-outlined" id="menu-icon" aria-hidden="true">
                     menu
                 </span>
             </button>
-            <ul class="nav-links">
+            <ul class="nav-links" id="primary-nav">
                 <li><a href="../index.html" data-i18n="nav_home">Dihei</a></li>
                 <li><a href="project.html" data-i18n="nav_projects">Projekte</a></li>
                 <li><a href="../aboutUs/aboutUs.html" data-i18n="nav_about">Über üs</a></li>
                 <li><a href="../contact/contact.html" data-i18n="nav_contact">Kontakt</a></li>
                 <li>
-                    <select class="lang-select" style="background: transparent; border: none; color: inherit; font-size: inherit; font-weight: inherit; cursor: pointer; padding: 5px; outline: none;">
-                        <option value="de" style="color: black;">DE</option>
-                        <option value="en" style="color: black;">EN</option>
-                        <option value="it" style="color: black;">IT</option>
-                        <option value="fr" style="color: black;">FR</option>
+                    <select class="lang-select" aria-label="Sprache" data-i18n-aria-label="lang_select_aria">
+                        <option value="de">DE</option>
+                        <option value="en">EN</option>
+                        <option value="it">IT</option>
+                        <option value="fr">FR</option>
                     </select>
                 </li>
             </ul>
         </nav>
         <div class="container1">
-            <div class="banner"></div>
-            <div class="text" data-i18n="nav_projects">
+            <div class="banner" aria-hidden="true"></div>
+            <h1 class="text" data-i18n="nav_projects">
                 Projekte
-            </div>
+            </h1>
         </div>
 
     </header>
-    <section class="section-content">
-        <h1 data-i18n="projects_title">Einige unserer Projekte</h1>
-        <p id="paragraph" data-i18n="projects_desc">Hier finden Sie eine Auswahl unserer Arbeiten. Jedes Projekt erzählt eine Geschichte von
-            unserer Sorgfalt, unserem Handwerk und unserem Engagement, Räume zu schaffen, die Bestand haben.
-        </p>
-    </section>
-    <main>
+    <main id="main-content">
+        <section class="section-content">
+            <h2 class="section-title" data-i18n="projects_title">Einige unserer Projekte</h2>
+            <p class="section-paragraph" data-i18n="projects_desc">Hier finden Sie eine Auswahl unserer Arbeiten. Jedes Projekt erzählt eine Geschichte von
+                unserer Sorgfalt, unserem Handwerk und unserem Engagement, Räume zu schaffen, die Bestand haben.
+            </p>
+        </section>
         <div class="image-gallery">
-            <img src="../img/1img.jpg" alt="Wave Facade Business Center" data-project="0" tabindex="0" role="button">
-            <img src="../img/2img.jpg" alt="Geometric Glass Pavilion" data-project="1" tabindex="0" role="button">
-            <img src="../img/3img.jpg" alt="Metropolitan Skyline Towers" data-project="2" tabindex="0" role="button">
-        </div>
-
-        <!-- Project Details Lightbox Modal -->
-        <div id="project-modal" class="project-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="project-modal-title">
-            <div class="project-modal-backdrop"></div>
-            <div class="project-modal-card">
-                <button type="button" class="project-modal-close" aria-label="Close">
-                    <span class="material-symbols-outlined">close</span>
-                </button>
-                <div class="project-modal-image-wrap">
-                    <img id="project-modal-img" src="" alt="">
-                    <button type="button" class="project-modal-nav project-modal-prev" aria-label="Previous project">
-                        <span class="material-symbols-outlined">chevron_left</span>
-                    </button>
-                    <button type="button" class="project-modal-nav project-modal-next" aria-label="Next project">
-                        <span class="material-symbols-outlined">chevron_right</span>
-                    </button>
-                </div>
-                <div class="project-modal-body">
-                    <div class="project-modal-meta">
-                        <span id="project-modal-tag" class="project-modal-tag"></span>
-                        <span id="project-modal-location" class="project-modal-location"></span>
-                    </div>
-                    <h2 id="project-modal-title" class="project-modal-title"></h2>
-                    <p id="project-modal-desc" class="project-modal-desc"></p>
-                </div>
-            </div>
+            <button type="button" class="gallery-item-btn" data-project="0" aria-label="Business Center Wellenfassade">
+                <img src="../img/1img.jpg" alt="Business Center Wellenfassade">
+            </button>
+            <button type="button" class="gallery-item-btn" data-project="1" aria-label="Geometrischer Glaspavillon">
+                <img src="../img/2img.jpg" alt="Geometrischer Glaspavillon">
+            </button>
+            <button type="button" class="gallery-item-btn" data-project="2" aria-label="Metropolitan Skyline Towers">
+                <img src="../img/3img.jpg" alt="Metropolitan Skyline Towers">
+            </button>
         </div>
     </main>
     <footer class="footer-section">
@@ -171,8 +151,35 @@
             <p>&copy; 2025 Bau 2 Bodenbeläge GmbH. All Rights Reserved.</p>
         </div>
     </footer>
+    <!-- Project Details Lightbox Modal -->
+    <div id="project-modal" class="project-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="project-modal-title">
+        <div class="project-modal-backdrop"></div>
+        <div class="project-modal-card">
+            <button type="button" class="project-modal-close" aria-label="Schliessen" data-i18n-aria-label="modal_close_aria">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+            <div class="project-modal-image-wrap">
+                <img id="project-modal-img" src="" alt="">
+                <button type="button" class="project-modal-nav project-modal-prev" aria-label="Vorheriges Projekt" data-i18n-aria-label="modal_prev_aria">
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                </button>
+                <button type="button" class="project-modal-nav project-modal-next" aria-label="Nächstes Projekt" data-i18n-aria-label="modal_next_aria">
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                </button>
+            </div>
+            <div class="project-modal-body">
+                <div class="project-modal-meta">
+                    <span id="project-modal-tag" class="project-modal-tag"></span>
+                    <span id="project-modal-location" class="project-modal-location"></span>
+                </div>
+                <h2 id="project-modal-title" class="project-modal-title"></h2>
+                <p id="project-modal-desc" class="project-modal-desc"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../lang.js"></script>
+    <script src="project.js"></script>
 </body>
-<script src="../lang.js"></script>
-<script src="project.js"></script>
 
 </html>

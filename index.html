@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 
 <head>
     <meta charset="UTF-8">
@@ -12,9 +12,11 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
-    
+
     <!-- Scrollreveal -->
     <script src="https://unpkg.com/scrollreveal"></script>
 
@@ -24,68 +26,78 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_content">Zum Inhalt springen</a>
     <header>
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Hauptnavigation" data-i18n-aria-label="nav_main_aria">
             <a href="index.html"><img class="logo" src="img/logo.png" alt="Bau 2 Logo"></a>
-            <button type="button" class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-                <span class="material-symbols-outlined" id="menu-icon">
+            <button type="button" class="hamburger" aria-label="Navigation umschalten"
+                data-i18n-aria-label="nav_toggle_aria" aria-expanded="false" aria-controls="primary-nav">
+                <span class="material-symbols-outlined" id="menu-icon" aria-hidden="true">
                     menu
                 </span>
             </button>
-            <ul class="nav-links">
+            <ul class="nav-links" id="primary-nav">
                 <li><a href="index.html" data-i18n="nav_home">Dihei</a></li>
                 <li><a href="./project/project.html" data-i18n="nav_projects">Projekte</a></li>
                 <li><a href="./aboutUs/aboutUs.html" data-i18n="nav_about">Über üs</a></li>
                 <li><a href="./contact/contact.html" data-i18n="nav_contact">Kontakt</a></li>
                 <li>
-                    <select class="lang-select" aria-label="Language" style="background: transparent; border: none; color: inherit; font-size: inherit; font-weight: inherit; cursor: pointer; padding: 5px; outline: none;">
-                        <option value="de" style="color: black;">DE</option>
-                        <option value="en" style="color: black;">EN</option>
-                        <option value="it" style="color: black;">IT</option>
-                        <option value="fr" style="color: black;">FR</option>
+                    <select class="lang-select" aria-label="Sprache" data-i18n-aria-label="lang_select_aria">
+                        <option value="de">DE</option>
+                        <option value="en">EN</option>
+                        <option value="it">IT</option>
+                        <option value="fr">FR</option>
                     </select>
                 </li>
             </ul>
         </nav>
         <div class="container1">
-            <div class="banner"></div>
-            <div class="text" data-i18n="banner1_text">
+            <div class="banner" aria-hidden="true"></div>
+            <h1 class="text" data-i18n="banner1_text">
                 Mir boue mit Integrität, Präzision und Sorgfalt, immer mit em Verspreche vo höchschter Qualitä i jedem
                 Projekt.
-            </div>
+            </h1>
         </div>
 
     </header>
-    <section class="section-content">
-        <h1 data-i18n="who_we_are_title">Wer mir sind</h1>
-        <p id="paragraph" data-i18n="who_we_are_desc">Mir sind e engagierti Baufirma, wo sich druf konzentriert, hochwertigi Gebäud z’baue, wo
-            d’Ziit überstöhnd. Mit starchä Wert und Branche-Standards, verbinded mir Handwerkschkunst, innovativi Lösige
-            und e Leidenschaft für Exzellenz, zum jedes Projekt zum Läbe z’bringe.
-        </p>
-    </section>
-    <main>
-        <div class="container2">
-            <div class="banner2"></div>
-            <div class="text" data-i18n="banner2_text">
-                Vo Leidenschaft triebe, vo Qualitä gleitet, setzed mir eus voll und ganz i jedes Projekt, vom Fundament
-                bis zum Abschluss.
+    <main id="main-content">
+        <section class="section-content">
+            <h2 class="section-title" data-i18n="who_we_are_title">Wer mir sind</h2>
+            <p class="section-paragraph" data-i18n="who_we_are_desc">Mir sind e engagierti Baufirma, wo sich druf
+                konzentriert, hochwertigi Gebäud z’baue, wo
+                d’Ziit überstöhnd. Mit starchä Wert und Branche-Standards, verbinded mir Handwerkschkunst, innovativi
+                Lösige
+                und e Leidenschaft für Exzellenz, zum jedes Projekt zum Läbe z’bringe.
+            </p>
+        </section>
+        <div class="banner-section">
+            <div class="container2">
+                <div class="banner2" aria-hidden="true"></div>
+                <div class="text" data-i18n="banner2_text">
+                    Vo Leidenschaft triebe, vo Qualitä gleitet, setzed mir eus voll und ganz i jedes Projekt, vom
+                    Fundament
+                    bis zum Abschluss.
+                </div>
             </div>
         </div>
+        <section class="section-content highlight">
+            <h2 class="section-title" data-i18n="dedication_title">Üsi Hingab</h2>
+            <p class="section-paragraph" data-i18n="dedication_desc">Jedes Projekt isch für eus meh als nume e Uuftrag,
+                es isch es Verspreche. Mir verpflichte eus
+                z’Präzision, Qualitä und Detailgfühl, zum jede Bau als e Zäichä vo üserer Handwerkschunst und Sorgfalt
+                stöh
+                z’lah.
+            </p>
+        </section>
     </main>
-    <section class="section-content highlight">
-        <h1 data-i18n="dedication_title">Üsi Hingab</h1>
-        <p id="paragraph" data-i18n="dedication_desc">Jedes Projekt isch für eus meh als nume e Uuftrag, es isch es Verspreche. Mir verpflichte eus
-            z’Präzision, Qualitä und Detailgfühl, zum jede Bau als e Zäichä vo üserer Handwerkschunst und Sorgfalt stöh
-            z’lah.
-        </p>
-    </section>
     <footer class="footer-section">
         <!-- Floating CTA Banner -->
         <div class="footer-cta-banner">
             <div class="cta-banner-content">
                 <div class="cta-banner-left">
                     <h2 data-i18n="footer_cta_title">Bereit für Ihr nächstes Projekt?</h2>
-                    <p data-i18n="footer_cta_desc">Lassen Sie uns gemeinsam Grosses schaffen. Kontaktieren Sie uns für eine unverbindliche Beratung.</p>
+                    <p data-i18n="footer_cta_desc">Lassen Sie uns gemeinsam Grosses schaffen. Kontaktieren Sie uns für
+                        eine unverbindliche Beratung.</p>
                 </div>
                 <div class="cta-banner-right">
                     <a href="./contact/contact.html" class="cta-banner-btn" data-i18n="nav_contact">Kontakt</a>
@@ -100,7 +112,9 @@
                 <div class="footer-logo">
                     <a href="index.html"><img src="img/logo.png" alt="Bau 2 Logo"></a>
                 </div>
-                <p class="brand-text" data-i18n="footer_about_text">BAU 2 isch e Schwiizer Baufirma, wo sich druf spezialisiert het, hochwertigi, zuverlässigi und nachhaltigi Lösige z’liefere. Mit em Fokus uf Präzision, Innovation und Kundevertraue verwandle mir Ideä i langlebigi Strukture.</p>
+                <p class="brand-text" data-i18n="footer_about_text">BAU 2 isch e Schwiizer Baufirma, wo sich druf
+                    spezialisiert het, hochwertigi, zuverlässigi und nachhaltigi Lösige z’liefere. Mit em Fokus uf
+                    Präzision, Innovation und Kundevertraue verwandle mir Ideä i langlebigi Strukture.</p>
             </div>
 
             <!-- Navigation Links -->
@@ -144,9 +158,12 @@
             <div class="footer-social-col">
                 <h3 class="footer-col-title" data-i18n="footer_follow_us">Folge eus</h3>
                 <div class="social-links-grid">
-                    <a href="#" class="social-link-item"><i class="fab fa-facebook-f facebook-bg"></i> <span>Facebook</span></a>
-                    <a href="https://www.instagram.com/bau2_unterlagsboden/" class="social-link-item"><i class="fab fa-instagram instagram-bg"></i> <span>Instagram</span></a>
-                    <a href="https://www.threads.com/@bau2_unterlagsboden" class="social-link-item"><i class="fab fa-threads threads-bg"></i> <span>Threads</span></a>
+                    <a href="#" class="social-link-item"><i class="fab fa-facebook-f facebook-bg"></i>
+                        <span>Facebook</span></a>
+                    <a href="https://www.instagram.com/bau2_unterlagsboden/" class="social-link-item"><i
+                            class="fab fa-instagram instagram-bg"></i> <span>Instagram</span></a>
+                    <a href="https://www.threads.com/@bau2_unterlagsboden" class="social-link-item"><i
+                            class="fab fa-threads threads-bg"></i> <span>Threads</span></a>
                 </div>
             </div>
         </div>
@@ -156,8 +173,8 @@
             <p>&copy; 2025 Bau 2 Bodenbeläge GmbH. All Rights Reserved.</p>
         </div>
     </footer>
+    <script src="lang.js"></script>
+    <script src="mainPage.js"></script>
 </body>
-<script src="lang.js"></script>
-<script src="mainPage.js"></script>
 
 </html>

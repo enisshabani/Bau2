@@ -1,5 +1,10 @@
 
 document.addEventListener('DOMContentLoaded', function () {
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || typeof ScrollReveal === 'undefined') {
+        return;
+    }
+
     ScrollReveal().reveal('.text', {
         origin: 'top',
         distance: '60px',
@@ -16,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
         reset: false
     });
 
-    ScrollReveal().reveal('.banner2', {
+    ScrollReveal().reveal('.section-paragraph', {
         origin: 'top',
         distance: '60px',
         duration: 2500,
@@ -24,15 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
         reset: false
     });
 
-    ScrollReveal().reveal('#paragraph', {
-        origin: 'top',
-        distance: '60px',
-        duration: 2500,
-        delay: 100,
-        reset: false
-    });
-
-    ScrollReveal().reveal('h1', {
+    ScrollReveal().reveal('.section-title', {
         origin: 'top',
         distance: '60px',
         duration: 2500,
@@ -47,22 +44,45 @@ document.addEventListener('DOMContentLoaded', function () {
         delay: 100,
         reset: false
     });
-
 });
 
+const navbar = document.querySelector(".navbar");
 const hamburger = document.querySelector(".hamburger");
 const navLinks = document.querySelector(".nav-links");
 const menuIcon = document.querySelector("#menu-icon");
 
-hamburger.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
+function closeMobileMenu({ restoreFocus = false } = {}) {
+    if (!hamburger || !navLinks || !menuIcon) return;
+    if (!navLinks.classList.contains("active")) return;
+    navLinks.classList.remove("active");
+    hamburger.setAttribute("aria-expanded", "false");
+    menuIcon.textContent = "menu";
+    if (restoreFocus) hamburger.focus();
+}
 
-    if (navLinks.classList.contains("active")) {
-        menuIcon.textContent = "close";
-    } else {
-        menuIcon.textContent = "menu";
-    }
-});
+if (hamburger && navLinks && menuIcon) {
+    hamburger.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("active");
+        hamburger.setAttribute("aria-expanded", String(isOpen));
+        menuIcon.textContent = isOpen ? "close" : "menu";
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => closeMobileMenu());
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && navLinks.classList.contains("active")) {
+            closeMobileMenu({ restoreFocus: true });
+        }
+    });
+
+    document.addEventListener("click", (e) => {
+        if (navbar && navLinks.classList.contains("active") && !navbar.contains(e.target)) {
+            closeMobileMenu();
+        }
+    });
+}
 
 // Project Details Lightbox Modal
 const projectItems = [
@@ -71,8 +91,9 @@ const projectItems = [
     { src: "../img/3img.jpg", keyPrefix: "project_3" }
 ];
 
-const galleryImages = document.querySelectorAll(".image-gallery img[data-project]");
+const galleryButtons = document.querySelectorAll(".gallery-item-btn[data-project]");
 const projectModal = document.getElementById("project-modal");
+const modalCard = document.querySelector(".project-modal-card");
 const modalImg = document.getElementById("project-modal-img");
 const modalTag = document.getElementById("project-modal-tag");
 const modalLocation = document.getElementById("project-modal-location");
@@ -82,8 +103,10 @@ const modalCloseBtn = document.querySelector(".project-modal-close");
 const modalBackdrop = document.querySelector(".project-modal-backdrop");
 const modalPrevBtn = document.querySelector(".project-modal-prev");
 const modalNextBtn = document.querySelector(".project-modal-next");
+const backgroundLandmarks = document.querySelectorAll("header, main, footer");
 
 let activeProjectIndex = null;
+let lastFocusedElement = null;
 
 function getProjectTranslation(key) {
     const lang = localStorage.getItem("lang") || "de";
@@ -94,6 +117,20 @@ function getProjectTranslation(key) {
         }
     }
     return "";
+}
+
+function updateGalleryLabels() {
+    galleryButtons.forEach((btn) => {
+        const idx = Number(btn.getAttribute("data-project"));
+        const item = projectItems[idx];
+        if (!item) return;
+        const title = getProjectTranslation(`${item.keyPrefix}_title`);
+        if (title) {
+            btn.setAttribute("aria-label", title);
+            const img = btn.querySelector("img");
+            if (img) img.alt = title;
+        }
+    });
 }
 
 function renderProjectModal(index) {
@@ -109,33 +146,65 @@ function renderProjectModal(index) {
     modalDesc.textContent = getProjectTranslation(`${item.keyPrefix}_desc`);
 }
 
-function openProjectModal(index) {
+function getModalFocusableElements() {
+    if (!modalCard) return [];
+    return Array.from(
+        modalCard.querySelectorAll(
+            'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+    );
+}
+
+function setBackgroundInert(isInert) {
+    backgroundLandmarks.forEach((el) => {
+        el.inert = isInert;
+    });
+}
+
+function openProjectModal(index, triggerEl = null) {
     if (!projectModal) return;
+    const wasOpen = projectModal.classList.contains("active");
+    if (!wasOpen) {
+        lastFocusedElement = triggerEl || document.activeElement;
+    }
     activeProjectIndex = ((index % projectItems.length) + projectItems.length) % projectItems.length;
     renderProjectModal(activeProjectIndex);
-    projectModal.classList.add("active");
-    projectModal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    if (!wasOpen) {
+        projectModal.classList.add("active");
+        projectModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        setBackgroundInert(true);
+        if (modalCloseBtn) {
+            void projectModal.offsetWidth;
+            modalCloseBtn.focus();
+            requestAnimationFrame(() => {
+                if (projectModal.classList.contains("active") && !projectModal.contains(document.activeElement)) {
+                    modalCloseBtn.focus();
+                }
+            });
+        }
+    }
 }
 
 function closeProjectModal() {
-    if (!projectModal) return;
+    if (!projectModal || !projectModal.classList.contains("active")) return;
     projectModal.classList.remove("active");
     projectModal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    setBackgroundInert(false);
     activeProjectIndex = null;
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+    }
+    lastFocusedElement = null;
 }
 
-if (projectModal && galleryImages.length > 0) {
-    galleryImages.forEach((img) => {
-        const idx = Number(img.getAttribute("data-project"));
-        img.addEventListener("click", () => openProjectModal(idx));
-        img.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                openProjectModal(idx);
-            }
-        });
+if (projectModal && galleryButtons.length > 0) {
+    updateGalleryLabels();
+
+    galleryButtons.forEach((btn) => {
+        const idx = Number(btn.getAttribute("data-project"));
+        btn.addEventListener("click", () => openProjectModal(idx, btn));
     });
 
     if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeProjectModal);
@@ -153,12 +222,35 @@ if (projectModal && galleryImages.length > 0) {
 
     document.addEventListener("keydown", (e) => {
         if (!projectModal.classList.contains("active")) return;
-        if (e.key === "Escape") closeProjectModal();
-        if (e.key === "ArrowLeft" && activeProjectIndex !== null) openProjectModal(activeProjectIndex - 1);
-        if (e.key === "ArrowRight" && activeProjectIndex !== null) openProjectModal(activeProjectIndex + 1);
+        if (e.key === "Escape") {
+            closeProjectModal();
+            return;
+        }
+        if (e.key === "ArrowLeft" && activeProjectIndex !== null) {
+            openProjectModal(activeProjectIndex - 1);
+            return;
+        }
+        if (e.key === "ArrowRight" && activeProjectIndex !== null) {
+            openProjectModal(activeProjectIndex + 1);
+            return;
+        }
+        if (e.key === "Tab") {
+            const focusables = getModalFocusableElements();
+            if (focusables.length === 0) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
     });
 
     window.addEventListener("languageChanged", () => {
+        updateGalleryLabels();
         if (activeProjectIndex !== null && projectModal.classList.contains("active")) {
             renderProjectModal(activeProjectIndex);
         }

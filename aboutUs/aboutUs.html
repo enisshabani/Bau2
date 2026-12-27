@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 
 <head>
     <meta charset="UTF-8">
@@ -23,39 +23,40 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_content">Zum Inhalt springen</a>
     <header>
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Hauptnavigation" data-i18n-aria-label="nav_main_aria">
             <a href="../index.html"><img class="logo" src="../img/logo.png" alt="Bau 2 Logo"></a>
-            <button type="button" class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-                <span class="material-symbols-outlined" id="menu-icon">
+            <button type="button" class="hamburger" aria-label="Navigation umschalten" data-i18n-aria-label="nav_toggle_aria" aria-expanded="false" aria-controls="primary-nav">
+                <span class="material-symbols-outlined" id="menu-icon" aria-hidden="true">
                     menu
                 </span>
             </button>
-            <ul class="nav-links">
+            <ul class="nav-links" id="primary-nav">
                 <li><a href="../index.html" data-i18n="nav_home">Dihei</a></li>
                 <li><a href="../project/project.html" data-i18n="nav_projects">Projekte</a></li>
                 <li><a href="aboutUs.html" data-i18n="nav_about">Über üs</a></li>
                 <li><a href="../contact/contact.html" data-i18n="nav_contact">Kontakt</a></li>
                 <li>
-                    <select class="lang-select" aria-label="Language" style="background: transparent; border: none; color: inherit; font-size: inherit; font-weight: inherit; cursor: pointer; padding: 5px; outline: none;">
-                        <option value="de" style="color: black;">DE</option>
-                        <option value="en" style="color: black;">EN</option>
-                        <option value="it" style="color: black;">IT</option>
-                        <option value="fr" style="color: black;">FR</option>
+                    <select class="lang-select" aria-label="Sprache" data-i18n-aria-label="lang_select_aria">
+                        <option value="de">DE</option>
+                        <option value="en">EN</option>
+                        <option value="it">IT</option>
+                        <option value="fr">FR</option>
                     </select>
                 </li>
             </ul>
         </nav>
         <div class="container1">
-            <div class="banner"></div>
-            <div class="text" data-i18n="nav_about">
+            <div class="banner" aria-hidden="true"></div>
+            <h1 class="text" data-i18n="nav_about">
                 Über üs
-            </div>
+            </h1>
         </div>
 
     </header>
 
-    <main class="about-main-container">
+    <main id="main-content" class="about-main-container">
         <div class="about-grid">
             <div class="about-card">
                 <div class="card-icon"><i class="fas fa-users"></i></div>
@@ -172,8 +173,8 @@
             <p>&copy; 2025 Bau 2 Bodenbeläge GmbH. All Rights Reserved.</p>
         </div>
     </footer>
+    <script src="../lang.js"></script>
+    <script src="aboutUs.js"></script>
 </body>
-<script src="../lang.js"></script>
-<script src="aboutUs.js"></script>
 
 </html>

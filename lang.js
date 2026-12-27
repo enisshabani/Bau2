@@ -45,7 +45,14 @@ const translations = {
         "footer_useful_links": "Nützlechi Links",
         "footer_follow_us": "Folge eus",
         "footer_cta_title": "Bereit für Ihr nächstes Projekt?",
-        "footer_cta_desc": "Lassen Sie uns gemeinsam Grosses schaffen. Kontaktieren Sie uns für eine unverbindliche Beratung."
+        "footer_cta_desc": "Lassen Sie uns gemeinsam Grosses schaffen. Kontaktieren Sie uns für eine unverbindliche Beratung.",
+        "skip_to_content": "Zum Inhalt springen",
+        "nav_main_aria": "Hauptnavigation",
+        "nav_toggle_aria": "Navigation umschalten",
+        "lang_select_aria": "Sprache",
+        "modal_close_aria": "Schliessen",
+        "modal_prev_aria": "Vorheriges Projekt",
+        "modal_next_aria": "Nächstes Projekt"
     },
     "en": {
         "nav_home": "Home",
@@ -93,7 +100,14 @@ const translations = {
         "footer_useful_links": "Useful Links",
         "footer_follow_us": "Follow us",
         "footer_cta_title": "Ready for your next project?",
-        "footer_cta_desc": "Let's create something great together. Contact us for a non-binding consultation."
+        "footer_cta_desc": "Let's create something great together. Contact us for a non-binding consultation.",
+        "skip_to_content": "Skip to content",
+        "nav_main_aria": "Main navigation",
+        "nav_toggle_aria": "Toggle navigation",
+        "lang_select_aria": "Language",
+        "modal_close_aria": "Close",
+        "modal_prev_aria": "Previous project",
+        "modal_next_aria": "Next project"
     },
     "it": {
         "nav_home": "Home",
@@ -138,7 +152,14 @@ const translations = {
         "footer_useful_links": "Link utili",
         "footer_follow_us": "Seguici",
         "footer_cta_title": "Pronto per il tuo prossimo progetto?",
-        "footer_cta_desc": "Creiamo qualcosa di grande insieme. Contattaci per una consulenza senza impegno."
+        "footer_cta_desc": "Creiamo qualcosa di grande insieme. Contattaci per una consulenza senza impegno.",
+        "skip_to_content": "Vai al contenuto",
+        "nav_main_aria": "Navigazione principale",
+        "nav_toggle_aria": "Apri o chiudi menu",
+        "lang_select_aria": "Lingua",
+        "modal_close_aria": "Chiudi",
+        "modal_prev_aria": "Progetto precedente",
+        "modal_next_aria": "Progetto successivo"
     },
     "fr": {
         "nav_home": "Accueil",
@@ -182,26 +203,44 @@ const translations = {
         "footer_useful_links": "Liens utiles",
         "footer_follow_us": "Suivez-nous",
         "footer_cta_title": "Prêt pour votre prochain projet ?",
-        "footer_cta_desc": "Créons quelque chose de grand ensemble. Contactez-nous pour une consultation sans engagement."
+        "footer_cta_desc": "Créons quelque chose de grand ensemble. Contactez-nous pour une consultation sans engagement.",
+        "skip_to_content": "Aller au contenu",
+        "nav_main_aria": "Navigation principale",
+        "nav_toggle_aria": "Afficher ou masquer le menu",
+        "lang_select_aria": "Langue",
+        "modal_close_aria": "Fermer",
+        "modal_prev_aria": "Projet précédent",
+        "modal_next_aria": "Projet suivant"
     }
 };
 
 function setLanguage(lang) {
-    localStorage.setItem('lang', lang);
+    const activeLang = translations[lang] ? lang : 'de';
+    localStorage.setItem('lang', activeLang);
+    document.documentElement.lang = activeLang;
+
     const elements = document.querySelectorAll('[data-i18n]');
     elements.forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (translations[lang] && translations[lang][key]) {
-            el.innerHTML = translations[lang][key];
+        if (translations[activeLang][key]) {
+            el.innerHTML = translations[activeLang][key];
+        }
+    });
+
+    const ariaElements = document.querySelectorAll('[data-i18n-aria-label]');
+    ariaElements.forEach(el => {
+        const key = el.getAttribute('data-i18n-aria-label');
+        if (translations[activeLang][key]) {
+            el.setAttribute('aria-label', translations[activeLang][key]);
         }
     });
     
     const langSelects = document.querySelectorAll('.lang-select');
     langSelects.forEach(select => {
-        select.value = lang;
+        select.value = activeLang;
     });
 
-    window.dispatchEvent(new CustomEvent('languageChanged', { detail: lang }));
+    window.dispatchEvent(new CustomEvent('languageChanged', { detail: activeLang }));
 }
 
 document.addEventListener('DOMContentLoaded', () => {
