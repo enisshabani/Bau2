@@ -173,10 +173,12 @@ function openProjectModal(index, triggerEl = null) {
         projectModal.classList.add("active");
         projectModal.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
-        setBackgroundInert(true);
         if (modalCloseBtn) {
             void projectModal.offsetWidth;
             modalCloseBtn.focus();
+        }
+        setBackgroundInert(true);
+        if (modalCloseBtn) {
             requestAnimationFrame(() => {
                 if (projectModal.classList.contains("active") && !projectModal.contains(document.activeElement)) {
                     modalCloseBtn.focus();
