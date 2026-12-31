@@ -1,48 +1,37 @@
 
 document.addEventListener('DOMContentLoaded', function () {
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || typeof ScrollReveal === 'undefined') {
-        return;
-    }
+    if (prefersReducedMotion) return;
 
-    ScrollReveal().reveal('.text', {
-        origin: 'top',
-        distance: '60px',
-        duration: 2500,
-        delay: 100,
-        reset: false
-    });
+    const revealElements = document.querySelectorAll('.container1, .section-title, .section-paragraph, .image-gallery');
+    if (revealElements.length === 0) return;
 
-    ScrollReveal().reveal('.container1', {
-        origin: 'top',
-        distance: '60px',
-        duration: 2500,
-        delay: 100,
-        reset: false
-    });
+    if (!('IntersectionObserver' in window)) return;
 
-    ScrollReveal().reveal('.section-paragraph', {
-        origin: 'top',
-        distance: '60px',
-        duration: 2500,
-        delay: 100,
-        reset: false
-    });
+    const reveal = (el, delay = 0) => {
+        if (delay > 0) el.style.transitionDelay = `${delay}ms`;
+        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-visible')));
+        setTimeout(() => {
+            el.classList.remove('reveal', 'is-visible');
+            el.style.transitionDelay = '';
+        }, 700 + delay);
+    };
 
-    ScrollReveal().reveal('.section-title', {
-        origin: 'top',
-        distance: '60px',
-        duration: 2500,
-        delay: 100,
-        reset: false
-    });
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            reveal(entry.target);
+            obs.unobserve(entry.target);
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
-    ScrollReveal().reveal('.image-gallery', {
-        origin: 'top',
-        distance: '60px',
-        duration: 2500,
-        delay: 100,
-        reset: false
+    revealElements.forEach((el) => {
+        el.classList.add('reveal');
+        if (el.classList.contains('container1')) {
+            reveal(el, 40);
+        } else {
+            observer.observe(el);
+        }
     });
 });
 
